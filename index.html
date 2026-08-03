@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3Q 마케팅 OKR</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#555; --ink-3:#8a8a86;
+    --line:#e7e5df; --line-2:#d8d6cf; --paper:#ffffff; --bg:#f6f5f1;
+    --accent:#1d6e56; --accent-soft:#e7f2ec;
+    --warn:#a45a1d; --warn-soft:#f7ede1;
+    --danger:#9a3434; --danger-soft:#f6e7e6;
+    --blue:#1b5fa5; --blue-soft:#e7f0f9;
+    --purple:#5a3aa7; --purple-soft:#ece7f7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;padding:48px 20px;}
+  .sheet{max-width:920px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  header{padding:38px 44px 30px;border-bottom:1px solid var(--line);}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:12px;}
+  header h1{font-size:27px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px;}
+  .obj{font-size:15px;color:var(--ink-2);background:var(--bg);border-left:3px solid var(--accent);padding:15px 18px;border-radius:0 8px 8px 0;line-height:1.7;}
+  .obj b{color:var(--ink);font-weight:600}
+  .obj-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+  .obj-label b{color:var(--accent);font-weight:700}
+  .obj-list{list-style:none;counter-reset:obj;display:flex;flex-direction:column;gap:9px}
+  .obj-list li{position:relative;padding-left:30px;counter-increment:obj}
+  .obj-list li::before{content:counter(obj);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  section{padding:30px 44px}
+  section + section{border-top:1px solid var(--line)}
+  .kr-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .kr-tag{font-size:12px;font-weight:700;color:#fff;background:var(--ink);padding:2px 9px;border-radius:5px;letter-spacing:.02em;flex-shrink:0;}
+  .kr-title{font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .kr-sub{font-size:13.5px;color:var(--ink-3);margin:4px 0 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-weight:600;font-size:12.5px;color:var(--ink-3);padding:9px 12px;border-bottom:1.5px solid var(--line-2);letter-spacing:.01em;white-space:nowrap;}
+  th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  tr.total td{border-top:1.5px solid var(--line-2);border-bottom:none;font-weight:700;color:var(--ink);background:var(--bg);}
+  .pos{color:var(--accent);font-weight:600}
+  .neg{color:var(--danger);font-weight:600}
+  .pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:20px;letter-spacing:.01em;}
+  .pill.ok{background:var(--accent-soft);color:var(--accent)}
+  .pill.push{background:var(--blue-soft);color:var(--blue)}
+  .pill.stretch{background:var(--warn-soft);color:var(--warn)}
+  .pill.hold{background:var(--bg);color:var(--ink-2)}
+  .pill.stop{background:var(--danger-soft);color:var(--danger)}
+  .pill.new{background:var(--purple-soft);color:var(--purple)}
+  .note{font-size:12.5px;color:var(--ink-3);margin-top:16px;padding-left:14px;border-left:2px solid var(--line-2);line-height:1.75;}
+  .note p{margin:0}
+  .note p + p{margin-top:8px}
+  .note b{color:var(--ink-2);font-weight:600}
+  .bench{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;}
+  .bench-item{flex:1;min-width:150px;background:var(--bg);border-radius:9px;padding:11px 14px;}
+  .bench-item.now{background:var(--accent-soft)}
+  .bench-k{font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;margin-bottom:3px}
+  .bench-item.now .bench-k{color:var(--accent)}
+  .bench-v{font-size:19px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .bench-item.now .bench-v{color:var(--accent)}
+  .bench-sub{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+  .strat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
+  .strat{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--paper);}
+  .strat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+  .strat-name{font-size:15px;font-weight:700;letter-spacing:.01em}
+  .strat-role{font-size:12px;font-weight:600;color:var(--ink-3)}
+  .strat-stat{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;padding-bottom:11px;margin-bottom:11px;border-bottom:1px solid var(--line);}
+  .strat-stat b{color:var(--ink-2);font-weight:600}
+  .strat ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .strat li{position:relative;padding-left:14px;font-size:13px;color:var(--ink-2);line-height:1.55}
+  .strat li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--line-2)}
+  .strat.lead{border-color:var(--accent);border-width:1.5px}
+  .strat.lead li::before{background:var(--accent)}
+  .rhythm-block{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .rhythm-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin-bottom:11px}
+  .rhythm{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .step{font-size:13px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:5px 11px;border-radius:7px}
+  .arr{color:var(--ink-3);font-size:12px}
+  .sub-h{font-size:14px;font-weight:600;color:var(--ink);margin:20px 0 4px;display:flex;align-items:center;gap:8px}
+  .sub-h:first-of-type{margin-top:6px}
+  .sub-n{width:19px;height:19px;border-radius:5px;flex-shrink:0;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .sub-desc{font-size:12.5px;color:var(--ink-3);margin:0 0 11px 27px;line-height:1.6}
+  .mini{font-size:12px;color:var(--ink-3);margin:6px 0 0 27px;line-height:1.6}
+  .mini b{color:var(--ink-2);font-weight:600}
+  /* month timeline */
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  .tl{border:1px solid var(--line);border-radius:10px;padding:15px 17px;background:var(--paper)}
+  .tl.peak{border-color:var(--accent);border-width:1.5px;background:var(--accent-soft)}
+  .tl-m{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .tl-rev{font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .tl.peak .tl-rev{color:var(--accent)}
+  .tl-ci{font-size:12px;color:var(--ink-3);margin:2px 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .tl ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .tl li{position:relative;padding-left:13px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .tl li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+  .tl.peak li::before{background:var(--accent)}
+  .grp-label{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--ink-3);text-transform:uppercase}
+  .chart-wrap{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px;font-size:12px;color:var(--ink-2)}
+  .chart-legend span{display:flex;align-items:center;gap:5px}
+  .chart-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .chart-cap{font-size:12.5px;color:var(--ink-3);margin:20px 0 10px}
+  @media(max-width:680px){
+    body{padding:20px 0}
+    .sheet{border-radius:0;border-left:none;border-right:none}
+    header,section{padding-left:22px;padding-right:22px}
+    table{font-size:13px}
+    th,td{padding:8px 7px}
+    .hide-sm{display:none}
+    .strat-grid{grid-template-columns:1fr}
+    .timeline{grid-template-columns:1fr}
+    .bench{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="eyebrow">2026 · 3Q · 스케일업</div>
+    <h1>3Q 마케팅 OKR</h1>
+    <div class="obj">
+      <div class="obj-label"><b>Objective</b></div>
+      <ol class="obj-list">
+        <li>자사몰 분기 매출 <b>26억</b> · 공헌이익 <b>3.9억</b>(CI율 15%) 달성 — SS 제외 · 낙수효과 배제 기준</li>
+        <li>핵심 드라이브(목베개·팔꿈치) 매출 엔진 사수 + 리부트·신규로 포트폴리오 확장</li>
+        <li>이벤트(타노스·연장벨트·시즌) 중심 월별 화력 배분 → 8월 정점 구조 확립</li>
+      </ol>
+    </div>
+  </header>
+
+  <section>
+    <div class="kr-head"><span class="kr-tag">KR1</span><span class="kr-title">분기 매출 26억 · 공헌이익 3.9억</span></div>
+    <p class="kr-sub">결과지표 · 월별 매출(억) → 분기 합계 · CI율 15% 구조</p>
+    <div class="bench">
+      <div class="bench-item">
+        <div class="bench-k">6월 실측 (4 SKU)</div>
+        <div class="bench-v">5.26억</div>
+        <div class="bench-sub">월 목표의 61% · CI 19.3%</div>
+      </div>
+      <div class="bench-item now">
+        <div class="bench-k">3Q 분기 목표</div>
+        <div class="bench-v">26억</div>
+        <div class="bench-sub">공헌이익 3.9억 / CI 15%</div>
+      </div>
+      <div class="bench-item">
+        <div class="bench-k">월 평균 목표</div>
+        <div class="bench-v">8.67억</div>
+        <div class="bench-sub">7월 7.75 · 8월 9.5 · 9월 8.95</div>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th class="num hide-sm">7월</th>
+          <th class="num hide-sm">8월</th>
+          <th class="num hide-sm">9월</th>
+          <th class="num">분기 매출</th>
+          <th class="num">CI율</th>
+          <th>구분</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>목베개</td>
+          <td class="num hide-sm">3.6</td>
+          <td class="num hide-sm">3.8</td>
+          <td class="num hide-sm">4.0</td>
+          <td class="num">11.4억</td>
+          <td class="num">18%</td>
+          <td><span class="pill ok">핵심 드라이브</span></td>
+        </tr>
+        <tr>
+          <td>팔꿈치</td>
+          <td class="num hide-sm">2.3</td>
+          <td class="num hide-sm pos">2.7</td>
+          <td class="num hide-sm">1.7</td>
+          <td class="num">6.7억</td>
+          <td class="num">15%</td>
+          <td><span class="pill ok">핵심 드라이브</span></td>
+        </tr>
+        <tr>
+          <td>허편케</td>
+          <td class="num hide-sm">0.7</td>
+          <td class="num hide-sm">0.85</td>
+          <td class="num hide-sm">1.0</td>
+          <td class="num">2.55억</td>
+          <td class="num">10%</td>
+          <td><span class="pill push">리부트 집중</span></td>
+        </tr>
+        <tr>
+          <td>골반마</td>
+          <td class="num hide-sm">0.55</td>
+          <td class="num hide-sm pos">1.35</td>
+          <td class="num hide-sm">1.35</td>
+          <td class="num">3.25억</td>
+          <td class="num">10%</td>
+          <td><span class="pill push">리부트 집중</span></td>
+        </tr>
+        <tr>
+          <td>복부순환</td>
+          <td class="num hide-sm">0.3</td>
+          <td class="num hide-sm">0.45</td>
+          <td class="num hide-sm">0.5</td>
+          <td class="num">1.25억</td>
+          <td class="num">10%</td>
+          <td><span class="pill new">신규 테스트</span></td>
+        </tr>
+        <tr>
+          <td>서브 SKU</td>
+          <td class="num hide-sm">0.3</td>
+          <td class="num hide-sm">0.35</td>
+          <td class="num hide-sm">0.4</td>
+          <td class="num">1.05억</td>
+          <td class="num">15%</td>
+          <td><span class="pill hold">안정 베이스</span></td>
+        </tr>
+        <tr class="total">
+          <td>합계</td>
+          <td class="num hide-sm">7.75</td>
+          <td class="num hide-sm">9.5</td>
+          <td class="num hide-sm">8.95</td>
+          <td class="num">26.2억</td>
+          <td class="num">15.0%</td>
+          <td><span class="pos">목표 충족</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <p>핵심 드라이브(목베개·팔꿈치) = 매출 69% · 공헌이익 78%. 두 SKU 마진 사수가 분기 OKR의 절대 조건.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="kr-head"><span class="kr-tag">KR2</span><span class="kr-title">월별 매출 곡선 — 8월 정점 구조</span></div>
+    <p class="kr-sub">핵심 선행 · 이벤트 중심 화력 배분</p>
+    <div class="timeline">
+      <div class="tl">
+        <div class="tl-m">7월 · 빌드업</div>
+        <div class="tl-rev">7.75억</div>
+        <div class="tl-ci">CI 15.4% · 목표의 89%</div>
+        <ul>
+          <li>팔꿈치 타노스 협업 시동 (7/3~)</li>
+          <li>복부순환 신규 런칭 (7/8~)</li>
+          <li>썸머페스타 (7/3~8/3)</li>
+        </ul>
+      </div>
+      <div class="tl peak">
+        <div class="tl-m">8월 · 정점</div>
+        <div class="tl-rev">9.5억</div>
+        <div class="tl-ci">CI 14.8% · 분기 최고</div>
+        <ul>
+          <li>팔꿈치 피크 (타노스 성숙)</li>
+          <li>연장벨트 출시 리부트 (8/11~)</li>
+          <li>골반마 스케일업 (일 450만~)</li>
+        </ul>
+      </div>
+      <div class="tl">
+        <div class="tl-m">9월 · 시즌</div>
+        <div class="tl-rev">8.95억</div>
+        <div class="tl-ci">CI 14.7% · 정상화</div>
+        <ul>
+          <li>브랜드데이 (창립이벤트)</li>
+          <li>추석 이벤트</li>
+          <li>팔꿈치 정상화, 시즌이 방어</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-legend">
+        <span><i style="background:#1d6e56"></i>목베개</span>
+        <span><i style="background:#3a9b78"></i>팔꿈치</span>
+        <span><i style="background:#a45a1d"></i>허편케</span>
+        <span><i style="background:#c98a3a"></i>골반마</span>
+        <span><i style="background:#5a3aa7"></i>복부순환</span>
+        <span><i style="background:#a8a6a0"></i>서브</span>
+      </div>
+      <div style="position:relative;width:100%;height:260px">
+        <canvas id="volChart" role="img" aria-label="6월 5.26억, 7월 7.75억, 8월 9.5억, 9월 8.95억 누적 매출 막대. 8월이 정점.">월별 누적 매출: 6월 5.26억, 7월 7.75억, 8월 9.5억, 9월 8.95억</canvas>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kr-head"><span class="kr-tag">전략</span><span class="kr-title">SKU 그룹별 운영 전략</span></div>
+    <p class="kr-sub">4개 그룹 · 역할별 운영 액션</p>
+    <div class="strat-grid">
+
+      <div class="strat lead">
+        <div class="strat-top"><span class="strat-name">핵심 드라이브</span><span class="strat-role">목베개 · 팔꿈치</span></div>
+        <div class="strat-stat">분기 <b>18.1억</b> (69%) · 공헌이익 <b>3.06억</b> (78%) · CI <b>16.9%</b></div>
+        <ul>
+          <li>목베개: PA 확장·페르소나 다각화 유지, CI 18% 사수</li>
+          <li>팔꿈치: 타노스/PA 소스 다각 재가공으로 ROI 극대화, 7-8월 집중</li>
+          <li>연장벨트(8/11)로 팔꿈치/무릎 관절 확장 연결</li>
+        </ul>
+      </div>
+
+      <div class="strat">
+        <div class="strat-top"><span class="strat-name">리부트 집중</span><span class="strat-role">골반마 · 허편케</span></div>
+        <div class="strat-stat">분기 <b>5.8억</b> (22%) · 공헌이익 <b>0.58억</b> · CI <b>10.0%</b></div>
+        <ul>
+          <li>골반마: 적자 탈출이 미션 — CI 1%→10%, 8월부터 일 450만 스케일업</li>
+          <li>허편케: 6월 효율 검증 콘텐츠 빌드업 · PA 확대</li>
+          <li>매출 및 마진 회복 동시 필요</li>
+        </ul>
+      </div>
+
+      <div class="strat">
+        <div class="strat-top"><span class="strat-name">신규 테스트</span><span class="strat-role">복부순환마스터</span></div>
+        <div class="strat-stat">분기 <b>1.25억</b> (5%) · 일매출 150만 / CI 10% 기준</div>
+        <ul>
+          <li>7/8 런칭 — 초기 데이터로 PMF·스케일 판단</li>
+          <li>PA 마이크로 인물 우선 투입(저비용 검증)</li>
+          <li>잘 되면 4Q 핵심 후보로 승격</li>
+        </ul>
+      </div>
+
+      <div class="strat">
+        <div class="strat-top"><span class="strat-name">서브 SKU</span><span class="strat-role">5~6건 안정 베이스</span></div>
+        <div class="strat-stat">분기 <b>1.05억</b> (4%) · 자력 1.35~1.62억 (보수 설정)</div>
+        <ul>
+          <li>핵심 드라이브에 리소스 집중하는 동안 손 덜 가는 베이스</li>
+          <li>진척 느린 건 위클리에서 동반 점검</li>
+          <li>여력 생기면 자력(1.5억대)까지 상향 가능한 버퍼</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="rhythm-block">
+      <div class="rhythm-h">운영 리듬 (위클리)</div>
+      <div class="rhythm">
+        <span class="step">주초 SKU·매체별 성과 점검</span><span class="arr">→</span>
+        <span class="step">목표 미달 시 챌린지 논의</span><span class="arr">→</span>
+        <span class="step">고효율 소재·매체 계단식 증액</span><span class="arr">→</span>
+        <span class="step">이벤트 주 딥다이브(타노스·연장벨트)</span><span class="arr">→</span>
+        <span class="step">저효율 OFF</span><span class="arr">→</span>
+        <span class="step">차주 소재·인물 준비</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kr-head"><span class="kr-tag">KR3</span><span class="kr-title">콘텐츠 · PA / PPL 운영</span></div>
+    <p class="kr-sub">결과 기여 지표 중심 · 핵심 드라이브 우선 · 콘마 리소스 제약 감안</p>
+
+    <div class="note" style="margin-top:0;margin-bottom:18px;border-left-color:var(--accent)">
+      <p><b>6월 검증 액션의 레버리지.</b> 검증된 고효율 액션(소재·소구점·매체·PA)을 전 상품에 확산·이식.</p>
+    </div>
+
+    <div class="sub-h"><span class="sub-n">1</span>PA / PPL 실행 · 킬콘 발굴</div>
+    <p class="sub-desc">월 총 50인 (도현+찬희 + 대행사 확장 소싱) / PA 킬콘 10개↑ 발굴.<br>
+    킬콘 = 아임웹 ROAS ≥150% &amp; 누적 광고비 ≥450만 (최대 30일) · 킬콘 후보 = ROAS ≥150% &amp; 주간 광고비 ≥34만.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th class="num">월 PA 실행</th>
+          <th class="num">PPL/공구</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>목베개</td>
+          <td class="num">12인</td>
+          <td class="num"><b>1건 필수</b></td>
+        </tr>
+        <tr>
+          <td>팔꿈치</td>
+          <td class="num">13인</td>
+          <td class="num"><b>1건 필수</b></td>
+        </tr>
+        <tr>
+          <td>골반마</td>
+          <td class="num">8인</td>
+          <td class="num"><b>1건 필수</b></td>
+        </tr>
+        <tr>
+          <td>허편케</td>
+          <td class="num">9인</td>
+          <td class="num"><b>1건 필수</b></td>
+        </tr>
+        <tr>
+          <td>복부순환</td>
+          <td class="num">8인</td>
+          <td class="num">—</td>
+        </tr>
+        <tr class="total">
+          <td>합계</td>
+          <td class="num">50인</td>
+          <td class="num">4건↑</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="mini">2인 직접 핸들링(상한 약 30인)을 넘어 <b>대행사 확장 소싱</b>으로 50인까지 확대 → 킬콘 발굴 풀 확장.</p>
+
+    <div class="sub-h"><span class="sub-n">2</span>콘텐츠팀 협업 (7월 기준)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th class="num">7월 목표</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>VI (영상 소재)</td>
+          <td class="num">12건</td>
+          <td>신규 촬영·제작</td>
+        </tr>
+        <tr>
+          <td>RVI (+PA 결합 영상)</td>
+          <td class="num">40건</td>
+          <td>소구점·활용 PA 소재 전달 형식 (스크립트 예시·플로우 필수)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sub-h"><span class="sub-n">3</span>콘텐츠 운영 — 시도 집중</div>
+    <table>
+      <thead>
+        <tr>
+          <th>지표</th>
+          <th class="num">목표</th>
+          <th>기준</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>제품별 신규 소구점 진입</td>
+          <td class="num"><b>월 2건↑</b></td>
+          <td>효율 만들기 — 검증 진입</td>
+        </tr>
+        <tr>
+          <td>인당 킬콘 발굴</td>
+          <td class="num"><b>월 3개↑</b></td>
+          <td>ROAS ≥150% &amp; 누적 광고비 ≥450만</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="mini"><b>8월 방향</b> — 수량보다 <b>성과 타율 포커싱</b>, MIXPA 집중.</p>
+
+    <div class="sub-h"><span class="sub-n">4</span>이벤트 딥다이브 트리거</div>
+    <p class="sub-desc">고임팩트 이벤트 주에만 전원 투입 → 종료 후 원복. 예) 고비용 인물 협업: 타노스 / 팔꿈치 연장벨트 리부트(연장벨트+무릎커버 베리, 8/11) / 프로모션: 브랜드데이·추석(9월) 등.</p>
+  </section>
+
+  <section>
+    <div class="kr-head"><span class="kr-tag">리스크</span><span class="kr-title">공헌이익 3.9억 달성의 변수</span></div>
+    <p class="kr-sub">달성을 흔들 수 있는 핵심 변수 · 위클리에서 모니터링</p>
+    <table>
+      <thead>
+        <tr>
+          <th>변수</th>
+          <th>내용</th>
+          <th>대응</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>목베개 CI 18%</td>
+          <td>매출 푸시 시 광고비↑로 마진 하락 위험</td>
+          <td><span class="pill ok">매주 ROAS 가드레일</span></td>
+        </tr>
+        <tr>
+          <td>팔꿈치 타노스 ROI</td>
+          <td>고비용 인물 — 7-8월 투입 대비 매출 안 나오면 8월 피크 붕괴</td>
+          <td><span class="pill stretch">소스 재가공 분산</span></td>
+        </tr>
+        <tr>
+          <td>골반마 CI 회복</td>
+          <td>6월 1%→10% 회복 + 8월 일 450만 스케일업 동시 — 마진 못 잡으면 적자 확대</td>
+          <td><span class="pill push">마진 선행, 매출 후행</span></td>
+        </tr>
+        <tr>
+          <td>복부순환 검증</td>
+          <td>신규 — 일매출 150만 실현 여부 7월 확인</td>
+          <td><span class="pill new">7월 데이터로 8-9월 조정</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var ink3='#8a8a86', grid='#e7e5df';
+  var months=['7월','8월','9월'];
+  new Chart(document.getElementById('volChart'),{
+    type:'bar',
+    data:{labels:['6월 실측','7월','8월','9월'],
+      datasets:[
+        {label:'목베개',data:[3.01,3.6,3.8,4.0],backgroundColor:'#1d6e56',borderRadius:3,borderColor:'#fff',borderWidth:1},
+        {label:'팔꿈치',data:[1.09,2.3,2.7,1.7],backgroundColor:'#3a9b78',borderRadius:3,borderColor:'#fff',borderWidth:1},
+        {label:'허편케',data:[0.38,0.7,0.85,1.0],backgroundColor:'#a45a1d',borderRadius:3,borderColor:'#fff',borderWidth:1},
+        {label:'골반마',data:[0.77,0.55,1.35,1.35],backgroundColor:'#c98a3a',borderRadius:3,borderColor:'#fff',borderWidth:1},
+        {label:'복부순환',data:[0,0.3,0.45,0.5],backgroundColor:'#5a3aa7',borderRadius:3,borderColor:'#fff',borderWidth:1},
+        {label:'서브',data:[0,0.3,0.35,0.4],backgroundColor:'#a8a6a0',borderRadius:3,borderColor:'#fff',borderWidth:1}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      scales:{x:{stacked:true,ticks:{color:ink3,autoSkip:false},grid:{display:false}},
+        y:{stacked:true,ticks:{color:ink3,callback:function(v){return v+'억'}},grid:{color:grid}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.parsed.y+'억'}}}}}
+  });
+})();
+</script>
+</body>
+</html>
